@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Explorer | Otkrij svijet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">✈ TRAVEL<span>EXPLORER</span></a>
+  <nav>
+    <a href="#home">Početna</a>
+    <a href="#destinations">Destinacije</a>
+    <a href="#prices">Cjenovnik</a>
+    <a href="#tips">Savjeti</a>
+    <a href="#contact">Kontakt</a>
+    <a href="#account" onclick="showLogin()">Login</a>
+    <a href="#account" onclick="showSignup()">Signup</a>
+    <button class="nav-button" onclick="logout()">Logout</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">TVOJA SLJEDEĆA AVANTURA POČINJE OVDJE</p>
+      <h1>Otkrij mjesta<br><span>koja oduzimaju dah.</span></h1>
+      <p>Pronađi inspiraciju za putovanja, upoznaj nove kulture i isplaniraj odmor iz snova.</p>
+      <a class="button" href="#destinations">Istraži destinacije</a>
+    </div>
+  </section>
+
+  <section class="intro" id="about">
+    <div>
+      <p class="eyebrow">PUTUJ VIŠE, DOŽIVI VIŠE</p>
+      <h2>Svijet je prevelik da bi ostao na jednom mjestu.</h2>
+    </div>
+    <p>Travel Explorer je mali vodič za sve koji vole putovanja. Na jednom mjestu možeš pronaći ideje za odmor, upoznati popularne destinacije i uporediti okvirne cijene putovanja.</p>
+  </section>
+
+  <section id="destinations">
+    <div class="section-heading">
+      <p class="eyebrow">INSPIRACIJA ZA PUTOVANJE</p>
+      <h2>Popularne destinacije</h2>
+      <p>Odaberi mjesto koje želiš posjetiti.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85" alt="Šarene kuće na obali Italije">
+        <div class="card-body"><span class="tag">ITALIJA</span><h3>Amalfi obala</h3><p>Šarmantna mjesta, plavo more i ukusna mediteranska hrana.</p></div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Planinski pejzaž">
+        <div class="card-body"><span class="tag">ŠVICARSKA</span><h3>Švicarski Alpi</h3><p>Planinski vrhovi, jezera i nezaboravni pogledi.</p></div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=900&q=85" alt="Grčko ostrvo uz more">
+        <div class="card-body"><span class="tag">GRČKA</span><h3>Santorini</h3><p>Bijele kuće, plave kupole i zalasci sunca.</p> </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="planner" id="prices">
+    <div class="section-heading">
+      <p class="eyebrow">PLANIRAJ PAMETNO</p>
+      <h2>Primjer cjenovnika</h2>
+      <p>Okvirni primjeri budžeta po osobi. Cijene su informativne.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Destinacija</th><th>Prevoz</th><th>Smještaj</th><th>Ukupno</th></tr></thead>
+        <tbody>
+          <tr><td>Rim</td><td>120 €</td><td>180 €</td><td><strong>300 €</strong></td></tr>
+          <tr><td>Santorini</td><td>160 €</td><td>250 €</td><td><strong>410 €</strong></td></tr>
+          <tr><td>Beč</td><td>70 €</td><td>140 €</td><td><strong>210 €</strong></td></tr>
+          <tr><td>Istanbul</td><td>190 €</td><td>160 €</td><td><strong>350 €</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="destination-picker">
+      <label for="place">Koja destinacija te najviše zanima?</label>
+      <select id="place" onchange="choosePlace()">
+        <option value="">-- Odaberi destinaciju --</option>
+        <option value="Rim">Rim</option>
+        <option value="Santorini">Santorini</option>
+        <option value="Beč">Beč</option>
+        <option value="Istanbul">Istanbul</option>
+      </select>
+      <p id="place-result">Tvoj odabir će se prikazati ovdje.</p>
+    </div>
+  </section>
+
+  <section id="tips" class="tips-section">
+    <div class="section-heading">
+      <p class="eyebrow">PRIJE POLASKA</p><h2>Korisni savjeti za putovanje</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip"><span>01</span><h3>Provjeri dokumente</h3><p>Prije puta provjeri važenje pasoša ili lične karte i uslove ulaska u državu.</p></div>
+      <div class="tip"><span>02</span><h3>Isplaniraj budžet</h3><p>Odredi koliko želiš potrošiti na prevoz, smještaj, hranu i aktivnosti.</p></div>
+      <div class="tip"><span>03</span><h3>Spakuj pametno</h3><p>Napravi listu stvari i ponesi odjeću prilagođenu vremenskim uslovima.</p></div>
+    </div>
+  </section>
+
+  <section id="account" class="account-section">
+    <div class="section-heading"><p class="eyebrow">ČLANSTVO</p><h2>Pristupi svom računu</h2><p>Registruj se ili se prijavi da pozdraviš zajednicu putnika.</p></div>
+    <div class="forms">
+      <form id="loginForm" onsubmit="login(event)">
+        <h3>Login</h3>
+        <label for="loginEmail">Email</label><input id="loginEmail" type="email" placeholder="tvoj@email.com" required>
+        <label for="loginPassword">Lozinka</label><input id="loginPassword" type="password" placeholder="Unesi lozinku" required>
+        <button class="button full" type="submit">Prijavi se</button>
+        <p class="switch">Nemaš račun? <a href="#" onclick="showSignup();return false;">Registruj se</a></p>
+      </form>
+      <form id="signupForm" onsubmit="signup(event)">
+        <h3>Signup</h3>
+        <label for="signupName">Ime i prezime</label><input id="signupName" type="text" placeholder="Ime i prezime" required>
+        <label for="signupEmail">Email</label><input id="signupEmail" type="email" placeholder="tvoj@email.com" required>
+        <label for="signupPassword">Lozinka</label><input id="signupPassword" type="password" minlength="6" placeholder="Najmanje 6 znakova" required>
+        <button class="button full" type="submit">Napravi račun</button>
+        <p class="switch">Već imaš račun? <a href="#" onclick="showLogin();return false;">Prijavi se</a></p>
+      </form>
+    </div>
+    <p id="accountMessage" class="account-message">Nisi prijavljen/a.</p>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="section-heading"><p class="eyebrow">JAVI NAM SE</p><h2>Kontakt</h2><p>Imaš pitanje ili prijedlog za novu destinaciju?</p></div>
+    <form class="contact-form" onsubmit="sendMessage(event)">
+      <label for="contactName">Ime</label><input id="contactName" type="text" required placeholder="Tvoje ime">
+      <label for="contactEmail">Email</label><input id="contactEmail" type="email" required placeholder="Tvoj email">
+      <label for="message">Poruka</label><textarea id="message" rows="4" required placeholder="Napiši poruku..."></textarea>
+      <button class="button full" type="submit">Pošalji poruku</button>
+    </form>
+  </section>
+</main>
+
+<footer><a class="brand" href="#home">✈ TRAVEL<span>EXPLORER</span></a><p>Putovanja počinju jednim klikom.</p><a href="#home">Povratak na vrh ↑</a><small>© 2026 Travel Explorer — školski HTML/CSS projekat.</small></footer>
+<script src="script.js"></script>
+</body>
+</html>
